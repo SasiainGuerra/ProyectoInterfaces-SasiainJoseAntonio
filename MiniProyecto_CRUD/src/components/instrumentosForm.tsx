@@ -10,7 +10,6 @@ export function Forma({ instrumentos, onEditar, onEliminar }: FormaProprs) {
     return (
         <div>
             {instrumentos.map(instrumento =>
-                // Cada instrumento se presenta como una tarjeta semántica, sin estilos CSS.
                 <article key={instrumento.id}>
                     <h2>{instrumento.nombre}</h2>
                     <p><strong>Id:</strong> {instrumento.id}</p>

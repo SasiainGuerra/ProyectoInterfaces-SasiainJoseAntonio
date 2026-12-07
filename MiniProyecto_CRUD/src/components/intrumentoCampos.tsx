@@ -22,8 +22,6 @@ export function Campos({instrumento, editando, ultimoId, onGuardar}:camposProps)
     const [validarNom, setValNom] = useState<boolean>(false)
     const [validarPrec, setValPrec] = useState<boolean>(false)
     const [validarFam, setValFam] = useState<boolean>(false)
-
-    // Sincroniza el formulario al seleccionar una fila o iniciar un alta.
     useEffect(()=>{
         setId(instrumento?.id ?? ultimoId)
         setNombre(instrumento?.nombre ?? "")
@@ -50,8 +48,6 @@ export function Campos({instrumento, editando, ultimoId, onGuardar}:camposProps)
 
         setEditado(null)
     }
-
-    // Se prepara el objeto solo con campos válidos para permitir guardar.
     useEffect(()=>{
         const precioNumero = Number(precio)
         if(nombre.trim() && familia.trim() && precio.trim() && Number.isFinite(precioNumero) && precioNumero >= 0){
@@ -78,25 +74,18 @@ export function Campos({instrumento, editando, ultimoId, onGuardar}:camposProps)
             {(validarFam && familia.length === 0) && <b>Campo incorrecto</b>}
             </div>
 
-            {/* Checkbox para indicar disponibilidad del instrumento. */}
-
-            {/* Textarea para la descripción extensa. */}
             <textarea value={descripcion} onChange={e => setDescripcion(e.target.value)} placeholder="Descripción"/>
 
             <label>
                 Disponible
                 <input type="checkbox" checked={disponible} onChange={e => setDisponible(e.target.checked)}/>
             </label>
-
-            {/* Select para elegir el estado del instrumento. */}
-            <select value={estado} onChange={e => setEstado(e.target.value)}>
+<select value={estado} onChange={e => setEstado(e.target.value)}>
                 <option value="Nuevo">Nuevo</option>
                 <option value="Usado">Usado</option>
                 <option value="Reacondicionado">Reacondicionado</option>
             </select>
-
-            {/* Radio para elegir cómo se vende. */}
-            <label>
+<label>
                 <input type="radio" name="tipoVenta" value="Unidad" checked={tipoVenta === "Unidad"} onChange={e => setTipoVenta(e.target.value)}/>
                 Unidad
             </label>
@@ -109,7 +98,6 @@ export function Campos({instrumento, editando, ultimoId, onGuardar}:camposProps)
                 onClick={() => {
                     if(editado !== null){
                         onGuardar(editado, editando)
-                        // Tras guardar, limpia el formulario para el siguiente alta.
                         vaciarDatos()
                     }
                 }}

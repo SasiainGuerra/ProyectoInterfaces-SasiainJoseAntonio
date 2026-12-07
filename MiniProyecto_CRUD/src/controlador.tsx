@@ -6,7 +6,6 @@ import { eliminarInstrumento, guardarInstrumento, obtenerInstrumentos } from "./
 
 export default function Controlador(){
     const [ultimoID, setID] = useState<number>(1)
-    // Recupera de localStorage el último término de búsqueda utilizado.
     const [busqueda, setBusqueda] = useState<string>(() => localStorage.getItem("busquedaInstrumentos") ?? "")
     const [instrumentos, setInstrumentos] = useState<instrumento[]>([])
     const [cargando, setCarga] = useState<boolean>(true)
@@ -19,8 +18,6 @@ export default function Controlador(){
         setEditando(true)
         setEditado(editado)
     }
-
-    // Elimina primero en la API y después actualiza el estado de la interfaz.
     async function eliminar(id:number){
         try{
             await eliminarInstrumento(id)
@@ -33,12 +30,9 @@ export default function Controlador(){
             setError(e instanceof Error ? e.message : "No se pudo eliminar")
         }
     }
-
-    // Guarda mediante la API y refleja la respuesta persistida en el estado.
     async function guardar(instrumento:instrumento, editando:boolean){
         try{
             const guardado = await guardarInstrumento(instrumento, editando)
-            // Al editar se sustituye el registro; al crear se añade uno nuevo.
             setInstrumentos(actuales => editando
                 ? actuales.map(i => i.id === guardado.id ? guardado : i)
                 : [...actuales, guardado])
@@ -48,12 +42,9 @@ export default function Controlador(){
             setError(e instanceof Error ? e.message : "No se pudo guardar")
         }
     }
-    // useMemo evita repetir el filtrado si no cambian la lista ni la búsqueda.
     const instrumentosFiltrados = useMemo(() => instrumentos.filter(i =>
         `${i.nombre} ${i.familia}`.toLowerCase().includes(busqueda.toLowerCase().trim())
     ), [instrumentos, busqueda])
-
-    // Conserva la última búsqueda para restaurarla al volver a abrir la aplicación.
     useEffect(() => {
         localStorage.setItem("busquedaInstrumentos", busqueda)
     }, [busqueda])

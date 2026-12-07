@@ -1,6 +1,4 @@
 import type { instrumento } from "./modelo"
-
-// Todas las peticiones del CRUD se centralizan aquí.
 const URL_API = "http://localhost:3000/instrumentos"
 
 export async function obtenerInstrumentos(): Promise<instrumento[]> {

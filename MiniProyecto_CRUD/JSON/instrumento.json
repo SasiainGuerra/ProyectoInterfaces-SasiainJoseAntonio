@@ -1,0 +1,24 @@
+{
+  "instrumentos": [
+    {
+      "id": 1,
+      "nombre": "Guitarra acústica",
+      "precio": 199.99,
+      "familia": "Cuerda",
+      "disponible": true,
+      "descripcion": "Guitarra de 6 cuerdas",
+      "estado": "Nuevo",
+      "tipoVenta": "Unidad"
+    },
+    {
+      "id": 2,
+      "nombre": "Ocarina",
+      "precio": 80,
+      "familia": "Viento",
+      "disponible": false,
+      "descripcion": "",
+      "estado": "Nuevo",
+      "tipoVenta": "Lote"
+    }
+  ]
+}

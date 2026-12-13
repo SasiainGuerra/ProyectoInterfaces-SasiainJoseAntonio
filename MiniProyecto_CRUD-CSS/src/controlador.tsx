@@ -69,7 +69,7 @@ export default function Controlador() {
       } catch (e) {
         setError(e instanceof Error ? e.message : "Error desconocido")
       } finally {
-        setTimeout(() => setCarga(false), 1500)
+        setCarga(false)
       }
     }
 
@@ -81,37 +81,54 @@ export default function Controlador() {
   }, [instrumentos])
 
   return (
-    <div>
-      {cargando && <b>Cargando</b>}
-      {error && <p role="alert">{error}</p>}
+    <div className="min-h-screen bg-gray-800 text-white p-8">
+      {cargando && <b className="mx-auto block w-full rounded-lg bg-[#1f2937] p-4 text-center text-sm text-[#d1d5db]">Cargando</b>}
+      {error && <p className="mx-auto w-full rounded-lg bg-[#450a0a] p-4 text-center text-sm text-[#f87171]" role="alert">{error}</p>}
 
-      {!cargando && (
-        <div>
-          <Campos
-            instrumento={editado}
-            editando={editando}
-            ultimoId={ultimoID}
-            onGuardar={guardar}
-          />
-          <input
-            value={busqueda}
-            onChange={(event) => setBusqueda(event.target.value)}
-            placeholder="Buscar instrumento"
-          />
-          <Forma
-            instrumentos={instrumentosFiltrados}
-            onEditar={editar}
-            onEliminar={eliminar}
-          />
+      {!cargando && !error && (
+        <>
+          <h1 className="mb-6 text-left text-[28px] font-bold">Catálogo de Instrumentos</h1>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <Campos
+                instrumento={editado}
+                editando={editando}
+                ultimoId={ultimoID}
+                onGuardar={guardar}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <input
+                className="mb-4 w-full rounded-[8px] border border-[#4b5563] bg-[#1f2937] px-[14px] py-[10px] text-[#ffffff] focus:border-[#3b82f6] focus:outline-none"
+                value={busqueda}
+                onChange={(event) => setBusqueda(event.target.value)}
+                placeholder="Buscar instrumento"
+              />
+              <Forma
+                instrumentos={instrumentosFiltrados}
+                onEditar={editar}
+                onEliminar={eliminar}
+              />
 
-          {instrumentos.length === 0 && busqueda.length === 0 && (
-            <b>Lista de instrumentos vacÃ­a</b>
-          )}
-          {busqueda.length > 0 && instrumentosFiltrados.length === 0 && (
-            <b>No existe dicho instrumento</b>
-          )}
-        </div>
+              {instrumentos.length === 0 && busqueda.length === 0 && (
+                <b className="mx-auto block w-full rounded-lg bg-[#1f2937] p-4 text-center text-sm text-[#d1d5db]">Lista de instrumentos vacía</b>
+              )}
+              {busqueda.length > 0 && instrumentosFiltrados.length === 0 && (
+                <b className="mx-auto block w-full rounded-lg bg-[#1f2937] p-4 text-center text-sm text-[#d1d5db]">No existe dicho instrumento</b>
+              )}
+            </div>
+          </div>
+        </>
       )}
     </div>
   )
 }
+
+
+
+
+
+
+
+
+

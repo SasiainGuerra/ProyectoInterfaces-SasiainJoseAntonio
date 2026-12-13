@@ -1,1 +1,1 @@
-{"root":["./src/controlador.tsx","./src/main.tsx","./src/components/instrumentosform.tsx","./src/components/intrumentocampos.tsx","./src/components/modelo.tsx"],"version":"5.9.3"}
+{"root":["./src/controlador.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/api.ts","./src/components/instrumentosform.tsx","./src/components/intrumentocampos.tsx","./src/components/modelo.tsx"],"version":"5.9.3"}

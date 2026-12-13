@@ -74,96 +74,145 @@ export function Campos({ instrumento, editando, ultimoId, onGuardar }: camposPro
   }, [id, nombre, precio, familia, disponible, descripcion, estado, tipoVenta])
 
   return (
-    <div>
-      <div>
-        <input
-          value={nombre}
-          onChange={(event) => setNombre(event.target.value)}
-          onBlur={() => setValNom(true)}
-          placeholder="Nombre"
-        />
-        {validarNom && nombre.length === 0 && <b>Campo incorrecto</b>}
-      </div>
-
-      <div>
-        <input
-          type="number"
-          min="0"
-          step="0.01"
-          value={precio}
-          onChange={(event) => setPrecio(event.target.value)}
-          onBlur={() => setValPrec(true)}
-          placeholder="Precio"
-        />
-        {validarPrec &&
-          (!precio.trim() || !Number.isFinite(Number(precio)) || Number(precio) < 0) && (
-            <b>Campo incorrecto</b>
+    <div className="w-full rounded-xl border border-[#374151] bg-[#1f2937] p-6 text-white">
+      <h2 className="mb-4 text-xl font-bold">
+        {editando ? "Editar instrumento" : "Nuevo instrumento"}
+      </h2>
+      <div className="space-y-4">
+        <div>
+          <label htmlFor="instrumento-nombre" className="mb-1.5 block text-sm text-white">
+            Nombre
+          </label>
+          <input
+            id="instrumento-nombre"
+            className="w-full rounded-md border border-[#4b5563] bg-[#111827] px-3 py-2 text-white"
+            value={nombre}
+            onChange={(event) => setNombre(event.target.value)}
+            onBlur={() => setValNom(true)}
+            placeholder="Nombre"
+          />
+          {validarNom && nombre.length === 0 && (
+            <b className="mt-1 block text-xs text-[#f87171]">Campo incorrecto</b>
           )}
+        </div>
+
+        <div>
+          <label htmlFor="instrumento-precio" className="mb-1.5 block text-sm text-white">
+            Precio
+          </label>
+          <input
+            id="instrumento-precio"
+            className="w-full rounded-md border border-[#4b5563] bg-[#111827] px-3 py-2 text-white"
+            type="number"
+            min="0"
+            step="0.01"
+            value={precio}
+            onChange={(event) => setPrecio(event.target.value)}
+            onBlur={() => setValPrec(true)}
+            placeholder="Precio"
+          />
+          {validarPrec &&
+            (!precio.trim() || !Number.isFinite(Number(precio)) || Number(precio) < 0) && (
+              <b className="mt-1 block text-xs text-[#f87171]">Campo incorrecto</b>
+            )}
+        </div>
+
+        <div>
+          <label htmlFor="instrumento-familia" className="mb-1.5 block text-sm text-white">
+            Familia
+          </label>
+          <input
+            id="instrumento-familia"
+            className="w-full rounded-md border border-[#4b5563] bg-[#111827] px-3 py-2 text-white"
+            value={familia}
+            onChange={(event) => setFamilia(event.target.value)}
+            onBlur={() => setValFam(true)}
+            placeholder="Familia"
+          />
+          {validarFam && familia.length === 0 && (
+            <b className="mt-1 block text-xs text-[#f87171]">Campo incorrecto</b>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="instrumento-descripcion" className="mb-1.5 block text-sm text-white">
+            Descripción
+          </label>
+          <textarea
+            id="instrumento-descripcion"
+            className="w-full rounded-md border border-[#4b5563] bg-[#111827] px-3 py-2 text-white"
+            value={descripcion}
+            onChange={(event) => setDescripcion(event.target.value)}
+            placeholder="Descripción"
+          />
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-sm text-white" htmlFor="instrumento-estado">
+            Estado
+          </label>
+          <select
+            id="instrumento-estado"
+            className="w-full rounded-md border border-[#4b5563] bg-[#111827] px-3 py-2 text-white"
+            value={estado}
+            onChange={(event) => setEstado(event.target.value)}
+          >
+            <option value="Nuevo">Nuevo</option>
+            <option value="Usado">Usado</option>
+            <option value="Reacondicionado">Reacondicionado</option>
+          </select>
+        </div>
+
+        <div>
+          <label className="flex items-center gap-2 text-sm text-white">
+            Disponible
+            <input
+              type="checkbox"
+              checked={disponible}
+              onChange={(event) => setDisponible(event.target.checked)}
+            />
+          </label>
+        </div>
+
+        <div className="flex gap-4 text-white">
+          <label>
+            <input
+              type="radio"
+              name="tipoVenta"
+              value="Unidad"
+              checked={tipoVenta === "Unidad"}
+              onChange={(event) => setTipoVenta(event.target.value)}
+            />
+            Unidad
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="tipoVenta"
+              value="Lote"
+              checked={tipoVenta === "Lote"}
+              onChange={(event) => setTipoVenta(event.target.value)}
+            />
+            Lote
+          </label>
+        </div>
+
+        <button
+          className="w-full rounded-lg bg-[#2563eb] py-[10px] text-[15px] font-bold text-white hover:bg-[#1d4ed8]"
+          onClick={() => {
+            if (editado !== null) {
+              onGuardar(editado, editando)
+              vaciarDatos()
+            }
+          }}
+        >
+          {instrumento ? "Editar" : "Guardar"}
+        </button>
       </div>
-
-      <div>
-        <input
-          value={familia}
-          onChange={(event) => setFamilia(event.target.value)}
-          onBlur={() => setValFam(true)}
-          placeholder="Familia"
-        />
-        {validarFam && familia.length === 0 && <b>Campo incorrecto</b>}
-      </div>
-
-      <textarea
-        value={descripcion}
-        onChange={(event) => setDescripcion(event.target.value)}
-        placeholder="Descripción"
-      />
-
-      <label>
-        Disponible
-        <input
-          type="checkbox"
-          checked={disponible}
-          onChange={(event) => setDisponible(event.target.checked)}
-        />
-      </label>
-
-      <select value={estado} onChange={(event) => setEstado(event.target.value)}>
-        <option value="Nuevo">Nuevo</option>
-        <option value="Usado">Usado</option>
-        <option value="Reacondicionado">Reacondicionado</option>
-      </select>
-
-      <label>
-        <input
-          type="radio"
-          name="tipoVenta"
-          value="Unidad"
-          checked={tipoVenta === "Unidad"}
-          onChange={(event) => setTipoVenta(event.target.value)}
-        />
-        Unidad
-      </label>
-
-      <label>
-        <input
-          type="radio"
-          name="tipoVenta"
-          value="Lote"
-          checked={tipoVenta === "Lote"}
-          onChange={(event) => setTipoVenta(event.target.value)}
-        />
-        Lote
-      </label>
-
-      <button
-        onClick={() => {
-          if (editado !== null) {
-            onGuardar(editado, editando)
-            vaciarDatos()
-          }
-        }}
-      >
-        {instrumento ? "Editar" : "Guardar"}
-      </button>
     </div>
   )
 }
+
+
+
+

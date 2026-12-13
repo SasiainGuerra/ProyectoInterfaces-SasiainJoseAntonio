@@ -19,6 +19,26 @@
       "descripcion": "",
       "estado": "Usado",
       "tipoVenta": "Lote"
+    },
+    {
+      "id": 5,
+      "nombre": "Guitarra",
+      "precio": 200,
+      "familia": "Cuerda",
+      "disponible": true,
+      "descripcion": "Guitarra nueva",
+      "estado": "Nuevo",
+      "tipoVenta": "Unidad"
+    },
+    {
+      "id": 6,
+      "nombre": "Batería",
+      "precio": 300,
+      "familia": "Percusión",
+      "disponible": true,
+      "descripcion": "Batería reacondicionada con membranas nuevas",
+      "estado": "Reacondicionado",
+      "tipoVenta": "Unidad"
     }
   ]
 }

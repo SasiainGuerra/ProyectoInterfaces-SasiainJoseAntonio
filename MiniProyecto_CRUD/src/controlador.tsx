@@ -85,7 +85,7 @@ export default function Controlador() {
       {cargando && <b>Cargando</b>}
       {error && <p role="alert">{error}</p>}
 
-      {!cargando && (
+      {!cargando && !error && (
         <div>
           <Campos
             instrumento={editado}

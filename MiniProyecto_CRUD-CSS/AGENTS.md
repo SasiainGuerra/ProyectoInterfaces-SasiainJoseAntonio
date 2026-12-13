@@ -17,6 +17,7 @@ El objetivo de la primera entrega es practicar los conceptos de React y presenta
 
 El proyecto debe incluir entre seis y ocho campos de dominio con tipos de origen variados, controles de formulario variados, validación, listado en tarjetas, buscador, datos iniciales JSON y un módulo `api.ts` para las operaciones CRUD. Se pueden incorporar conceptos de React de los apuntes, como `useMemo` y `localStorage`. La primera entrega no debe incluir CSS ni Tailwind.
 
-La segunda fase consiste en solicitar y aplicar diseño al proyecto después de defender la primera entrega, y entregar el resultado en `MiniProyecto_CRUD_Tailwind` junto con `usabilidad_nombrealumno.md`. Las instrucciones para generar ese diseño deben ser concretas; el proceso se documenta en `Prompts.md`.
+La segunda fase consiste en solicitar y aplicar diseño al proyecto después de defender la primera entrega, y entregar el resultado en `MiniProyecto_CRUD_Tailwind` junto con `usabilidad_SasiaínGuerra-JoseAntonio.md`. Las instrucciones para generar ese diseño deben ser concretas; el proceso se documenta en `usabilidad_SasiaínGuerra-JoseAntonio.md`.
 
-- Consultar Prompts.md para recuperar las instrucciones y decisiones comunicadas por el usuario; añadir cada nuevo prompt o instrucción relevante al registro, conservando el orden y su contenido.
+- Consultar usabilidad_SasiaínGuerra-JoseAntonio.md para recuperar las instrucciones y decisiones comunicadas por el usuario; añadir cada nuevo prompt o instrucción relevante al registro, conservando el orden y su contenido.
+

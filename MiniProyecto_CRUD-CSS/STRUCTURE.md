@@ -17,7 +17,7 @@
 - `vite.config.ts`, `tsconfig.json`: configuración de Vite y TypeScript.
 - `README.md`: información de inicio del proyecto.
 - `15_React_Gestion_Estado_y_Formularios.md`, `16_React_Creacion_de_Componentes_Personalizados.md`: apuntes de referencia.
-- `Prompts.md`: registro de prompts e instrucciones de la tarea.
+- `usabilidad_SasiaínGuerra-JoseAntonio.md`: registro de prompts e instrucciones de la tarea.
 - `AGENTS.md`: reglas de trabajo y alcance de la práctica.
 - `STRUCTURE.md`: mapa de la estructura y flujo del proyecto.
 - `LOGS.md`: historial de cambios del proyecto.
@@ -44,6 +44,7 @@ Actualizar este documento si cambian los ficheros, responsabilidades, conexiones
 Tailwind se aplica en `src/controlador.tsx` al contenedor, título, buscador y mensajes de estado.
 
 - src/vite-env.d.ts: carga las declaraciones de tipos de Vite, incluidos los imports de CSS en TypeScript.
+
 
 
 

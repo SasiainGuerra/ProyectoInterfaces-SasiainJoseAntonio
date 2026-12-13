@@ -82,3 +82,7 @@ La imagen con estos criterios fue aportada junto con el prompt 1.
 
 > Dentro de cada card de src/components/instrumentosForm.tsx, muestra arriba el nombre en 18px negrita y el precio en 16px negrita (#93c5fd), el resto de campos debajo en 14px con 4px de separación vertical, y al pie los botones "Editar" (fondo #2563eb) y "Eliminar" (fondo #dc2626) repartidos al 50% cada uno, separados 8px, con relleno vertical de 8px y radio de 6px.
 
+
+## Prompt 16
+
+> cambiar nombre de prompts.md a usabilidad_SasiaínGuerra-JoseAntonio.md

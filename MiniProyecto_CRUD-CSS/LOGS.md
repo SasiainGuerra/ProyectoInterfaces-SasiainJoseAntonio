@@ -29,3 +29,5 @@
 - Estilizadas las tarjetas de instrumentos en una cuadrícula de dos columnas; sus fondos cambian según la familia. Actualizado `STRUCTURE.md`.
 
 - Reorganizado el contenido de cada tarjeta: título y precio destacados, detalles compactos y botones iguales alineados al pie.
+
+- Renombrado `Prompts.md` a `usabilidad_SasiaínGuerra-JoseAntonio.md`; actualizadas las referencias en `AGENTS.md` y `STRUCTURE.md`.

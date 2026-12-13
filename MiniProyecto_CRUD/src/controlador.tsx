@@ -105,7 +105,7 @@ export default function Controlador() {
           />
 
           {instrumentos.length === 0 && busqueda.length === 0 && (
-            <b>Lista de instrumentos vacÃ­a</b>
+            <b>Lista de instrumentos vací­a</b>
           )}
           {busqueda.length > 0 && instrumentosFiltrados.length === 0 && (
             <b>No existe dicho instrumento</b>

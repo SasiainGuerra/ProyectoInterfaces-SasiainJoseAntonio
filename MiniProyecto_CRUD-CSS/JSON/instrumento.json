@@ -1,0 +1,24 @@
+{
+  "instrumentos": [
+    {
+      "id": 2,
+      "nombre": "Ocarina",
+      "precio": 80,
+      "familia": "Viento",
+      "disponible": false,
+      "descripcion": "",
+      "estado": "Nuevo",
+      "tipoVenta": "Lote"
+    },
+    {
+      "id": 3,
+      "nombre": "Fagot",
+      "precio": 200,
+      "familia": "Viento",
+      "disponible": true,
+      "descripcion": "",
+      "estado": "Usado",
+      "tipoVenta": "Lote"
+    }
+  ]
+}

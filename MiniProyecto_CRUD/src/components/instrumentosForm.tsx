@@ -5,9 +5,10 @@ interface FormaProps {
   modeTabla: boolean
   onEditar: (editado: instrumento) => void
   onEliminar: (id: number) => void
+  bloqueado: boolean
 }
 
-export function Forma({ instrumentos, modeTabla, onEditar, onEliminar }: FormaProps) {
+export function Forma({ instrumentos, modeTabla, onEditar, onEliminar, bloqueado }: FormaProps) {
 
   function instrumetoCards(){
     return(
@@ -36,8 +37,8 @@ export function Forma({ instrumentos, modeTabla, onEditar, onEliminar }: FormaPr
             <p>
               <strong>Tipo de venta:</strong> {instrumento.tipoVenta}
             </p>
-            <button onClick={() => onEditar(instrumento)}>Editar</button>
-            <button onClick={() => onEliminar(instrumento.id)}>Eliminar</button>
+            <button onClick={() => onEditar(instrumento)} disabled={bloqueado}>Editar</button>
+            <button onClick={() => onEliminar(instrumento.id)} disabled={bloqueado}>Eliminar</button>
           </article>
         ))}
       </div>
@@ -71,10 +72,10 @@ export function Forma({ instrumentos, modeTabla, onEditar, onEliminar }: FormaPr
               <td>{instrumento.estado}</td>
               <td>{instrumento.tipoVenta}</td>
               <td>
-                <button onClick={() => onEditar(instrumento)}>
+                <button onClick={() => onEditar(instrumento)} disabled={bloqueado}>
                   Editar
                 </button>
-                <button onClick={() => onEliminar(instrumento.id)}>
+                <button onClick={() => onEliminar(instrumento.id)} disabled={bloqueado}>
                   Eliminar
                 </button>
               </td>

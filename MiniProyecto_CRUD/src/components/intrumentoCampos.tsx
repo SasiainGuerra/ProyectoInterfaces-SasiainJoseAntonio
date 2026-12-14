@@ -5,10 +5,13 @@ export interface camposProps {
   instrumento: instrumento | null
   editando: boolean
   ultimoId: number
-  onGuardar: (instrumento: instrumento, editando: boolean) => void
+  onGuardar: (instrumento: instrumento, editando: boolean) => Promise<void>
+  onCancelar: () => void
+  guardando: boolean
+  activo: boolean
 }
 
-export function Campos({ instrumento, editando, ultimoId, onGuardar }: camposProps) {
+export function Campos({ instrumento, editando, ultimoId, onGuardar, onCancelar, guardando, activo }: camposProps) {
   const [editado, setEditado] = useState<instrumento | null>(null)
   const [id, setId] = useState<number>(1)
   const [nombre, setNombre] = useState<string>("")
@@ -21,20 +24,6 @@ export function Campos({ instrumento, editando, ultimoId, onGuardar }: camposPro
   const [validarNom, setValNom] = useState<boolean>(false)
   const [validarPrec, setValPrec] = useState<boolean>(false)
   const [validarFam, setValFam] = useState<boolean>(false)
-
-  function vaciarDatos() {
-    setNombre("")
-    setPrecio("")
-    setFamilia("")
-    setDisponible(true)
-    setDescripcion("")
-    setEstado("Nuevo")
-    setTipoVenta("Unidad")
-    setValNom(false)
-    setValPrec(false)
-    setValFam(false)
-    setEditado(null)
-  }
 
   useEffect(() => {
     setId(instrumento?.id ?? ultimoId)
@@ -72,6 +61,8 @@ export function Campos({ instrumento, editando, ultimoId, onGuardar }: camposPro
       setEditado(null)
     }
   }, [id, nombre, precio, familia, disponible, descripcion, estado, tipoVenta])
+
+  if (!activo) return null
 
   return (
     <div>
@@ -155,15 +146,16 @@ export function Campos({ instrumento, editando, ultimoId, onGuardar }: camposPro
       </label>
 
       <button
-        onClick={() => {
+        disabled={guardando}
+        onClick={async () => {
           if (editado !== null) {
-            onGuardar(editado, editando)
-            vaciarDatos()
+            await onGuardar(editado, editando)
           }
         }}
       >
-        {instrumento ? "Editar" : "Guardar"}
+        {guardando ? "Guardando…" : instrumento ? "Editar" : "Guardar"}
       </button>
+      <button onClick={onCancelar} disabled={guardando}>Cancelar</button>
     </div>
   )
 }

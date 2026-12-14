@@ -12,14 +12,33 @@ export default function Controlador() {
   const [error, setError] = useState<string | null>(null)
   const [editando, setEditando] = useState<boolean>(false)
   const [editado, setEditado] = useState<instrumento | null>(null)
+  const [creando, setCreando] = useState<boolean>(false)
+  const [guardando, setGuardando] = useState<boolean>(false)
   const [modeTabla, setModeTabla] = useState<boolean>(false)
 
   function editar(instrumentoEditado: instrumento) {
+    if (creando || editando || guardando) return
+    setCreando(false)
     setEditando(true)
     setEditado(instrumentoEditado)
   }
 
+  function iniciarCreacion() {
+    if (creando || editando || guardando) return
+    setEditando(false)
+    setEditado(null)
+    setCreando(true)
+  }
+
+  function cancelar() {
+    if (guardando) return
+    setEditando(false)
+    setEditado(null)
+    setCreando(false)
+  }
+
   async function eliminar(id: number) {
+    if (creando || editando || guardando) return
     try {
       await eliminarInstrumento(id)
       setInstrumentos((actuales) => actuales.filter((instrumento) => instrumento.id !== id))
@@ -34,6 +53,8 @@ export default function Controlador() {
   }
 
   async function guardar(instrumento: instrumento, estaEditando: boolean) {
+    if (guardando || (estaEditando ? !editando : !creando)) return
+    setGuardando(true)
     try {
       const guardado = await guardarInstrumento(instrumento, estaEditando)
 
@@ -44,8 +65,11 @@ export default function Controlador() {
       )
       setEditando(false)
       setEditado(null)
+      setCreando(false)
     } catch (e) {
       setError(e instanceof Error ? e.message : "No se pudo guardar")
+    } finally {
+      setGuardando(false)
     }
   }
 
@@ -95,13 +119,16 @@ export default function Controlador() {
       {cargando && <b>Cargando</b>}
       {error && <p role="alert">{error}</p>}
 
-      {!cargando && !error && (
+      {!cargando && (
         <div>
           <Campos
             instrumento={editado}
             editando={editando}
             ultimoId={ultimoID}
             onGuardar={guardar}
+            onCancelar={cancelar}
+            guardando={guardando}
+            activo={creando || editando}
           />
           <input
             value={busqueda}
@@ -109,11 +136,13 @@ export default function Controlador() {
             placeholder="Buscar instrumento"
           />
           <button onClick={() => cambiarModo()}>Visibilidad: {modeTabla?"Tabla":"Cards"}</button>
+          <button onClick={iniciarCreacion} disabled={creando || editando || guardando}>Nueva moto</button>
           <Forma
             instrumentos={instrumentosFiltrados}
             modeTabla={modeTabla}
             onEditar={editar}
             onEliminar={eliminar}
+            bloqueado={creando || editando || guardando}
           />
 
           {instrumentos.length === 0 && busqueda.length === 0 && (

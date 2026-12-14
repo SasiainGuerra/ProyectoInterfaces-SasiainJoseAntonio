@@ -31,3 +31,7 @@
 - Reorganizado el contenido de cada tarjeta: título y precio destacados, detalles compactos y botones iguales alineados al pie.
 
 - Renombrado `Prompts.md` a `usabilidad_SasiaínGuerra-JoseAntonio.md`; actualizadas las referencias en `AGENTS.md` y `STRUCTURE.md`.
+
+## 2026-12-14
+
+- Reaplicados los estilos Tailwind de la interfaz en controlador, formulario y listado, conservando el modo tabla/cards, el flujo de alta/edición, cancelación y bloqueo de acciones. Actualizado `STRUCTURE.md`.

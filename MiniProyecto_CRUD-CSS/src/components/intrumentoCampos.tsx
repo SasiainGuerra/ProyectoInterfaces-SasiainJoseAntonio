@@ -5,10 +5,13 @@ export interface camposProps {
   instrumento: instrumento | null
   editando: boolean
   ultimoId: number
-  onGuardar: (instrumento: instrumento, editando: boolean) => void
+  onGuardar: (instrumento: instrumento, editando: boolean) => Promise<void>
+  onCancelar: () => void
+  guardando: boolean
+  activo: boolean
 }
 
-export function Campos({ instrumento, editando, ultimoId, onGuardar }: camposProps) {
+export function Campos({ instrumento, editando, ultimoId, onGuardar, onCancelar, guardando, activo }: camposProps) {
   const [editado, setEditado] = useState<instrumento | null>(null)
   const [id, setId] = useState<number>(1)
   const [nombre, setNombre] = useState<string>("")
@@ -21,20 +24,6 @@ export function Campos({ instrumento, editando, ultimoId, onGuardar }: camposPro
   const [validarNom, setValNom] = useState<boolean>(false)
   const [validarPrec, setValPrec] = useState<boolean>(false)
   const [validarFam, setValFam] = useState<boolean>(false)
-
-  function vaciarDatos() {
-    setNombre("")
-    setPrecio("")
-    setFamilia("")
-    setDisponible(true)
-    setDescripcion("")
-    setEstado("Nuevo")
-    setTipoVenta("Unidad")
-    setValNom(false)
-    setValPrec(false)
-    setValFam(false)
-    setEditado(null)
-  }
 
   useEffect(() => {
     setId(instrumento?.id ?? ultimoId)
@@ -73,6 +62,8 @@ export function Campos({ instrumento, editando, ultimoId, onGuardar }: camposPro
     }
   }, [id, nombre, precio, familia, disponible, descripcion, estado, tipoVenta])
 
+  if (!activo) return null
+
   return (
     <div className="w-full rounded-xl border border-[#374151] bg-[#1f2937] p-6 text-white">
       <h2 className="mb-4 text-xl font-bold">
@@ -80,9 +71,7 @@ export function Campos({ instrumento, editando, ultimoId, onGuardar }: camposPro
       </h2>
       <div className="space-y-4">
         <div>
-          <label htmlFor="instrumento-nombre" className="mb-1.5 block text-sm text-white">
-            Nombre
-          </label>
+          <label htmlFor="instrumento-nombre" className="mb-1.5 block text-sm text-white">Nombre</label>
           <input
             id="instrumento-nombre"
             className="w-full rounded-md border border-[#4b5563] bg-[#111827] px-3 py-2 text-white"
@@ -97,9 +86,7 @@ export function Campos({ instrumento, editando, ultimoId, onGuardar }: camposPro
         </div>
 
         <div>
-          <label htmlFor="instrumento-precio" className="mb-1.5 block text-sm text-white">
-            Precio
-          </label>
+          <label htmlFor="instrumento-precio" className="mb-1.5 block text-sm text-white">Precio</label>
           <input
             id="instrumento-precio"
             className="w-full rounded-md border border-[#4b5563] bg-[#111827] px-3 py-2 text-white"
@@ -118,9 +105,7 @@ export function Campos({ instrumento, editando, ultimoId, onGuardar }: camposPro
         </div>
 
         <div>
-          <label htmlFor="instrumento-familia" className="mb-1.5 block text-sm text-white">
-            Familia
-          </label>
+          <label htmlFor="instrumento-familia" className="mb-1.5 block text-sm text-white">Familia</label>
           <input
             id="instrumento-familia"
             className="w-full rounded-md border border-[#4b5563] bg-[#111827] px-3 py-2 text-white"
@@ -135,9 +120,7 @@ export function Campos({ instrumento, editando, ultimoId, onGuardar }: camposPro
         </div>
 
         <div>
-          <label htmlFor="instrumento-descripcion" className="mb-1.5 block text-sm text-white">
-            Descripción
-          </label>
+          <label htmlFor="instrumento-descripcion" className="mb-1.5 block text-sm text-white">Descripción</label>
           <textarea
             id="instrumento-descripcion"
             className="w-full rounded-md border border-[#4b5563] bg-[#111827] px-3 py-2 text-white"
@@ -148,9 +131,7 @@ export function Campos({ instrumento, editando, ultimoId, onGuardar }: camposPro
         </div>
 
         <div>
-          <label className="mb-1.5 block text-sm text-white" htmlFor="instrumento-estado">
-            Estado
-          </label>
+          <label htmlFor="instrumento-estado" className="mb-1.5 block text-sm text-white">Estado</label>
           <select
             id="instrumento-estado"
             className="w-full rounded-md border border-[#4b5563] bg-[#111827] px-3 py-2 text-white"
@@ -163,56 +144,57 @@ export function Campos({ instrumento, editando, ultimoId, onGuardar }: camposPro
           </select>
         </div>
 
-        <div>
-          <label className="flex items-center gap-2 text-sm text-white">
-            Disponible
-            <input
-              type="checkbox"
-              checked={disponible}
-              onChange={(event) => setDisponible(event.target.checked)}
-            />
-          </label>
-        </div>
+        <label className="flex items-center gap-2 text-sm text-white">
+          Disponible
+          <input type="checkbox" checked={disponible} onChange={(event) => setDisponible(event.target.checked)} />
+        </label>
 
-        <div className="flex gap-4 text-white">
-          <label>
-            <input
-              type="radio"
-              name="tipoVenta"
-              value="Unidad"
-              checked={tipoVenta === "Unidad"}
-              onChange={(event) => setTipoVenta(event.target.value)}
-            />
-            Unidad
-          </label>
-          <label>
-            <input
-              type="radio"
-              name="tipoVenta"
-              value="Lote"
-              checked={tipoVenta === "Lote"}
-              onChange={(event) => setTipoVenta(event.target.value)}
-            />
-            Lote
-          </label>
+        <div>
+          <span className="mb-1.5 block text-sm text-white">Tipo de venta</span>
+          <div className="flex gap-4 text-white">
+            <label className="flex items-center gap-2">
+              <input
+                type="radio"
+                name="tipoVenta"
+                value="Unidad"
+                checked={tipoVenta === "Unidad"}
+                onChange={(event) => setTipoVenta(event.target.value)}
+              />
+              Unidad
+            </label>
+            <label className="flex items-center gap-2">
+              <input
+                type="radio"
+                name="tipoVenta"
+                value="Lote"
+                checked={tipoVenta === "Lote"}
+                onChange={(event) => setTipoVenta(event.target.value)}
+              />
+              Lote
+            </label>
+          </div>
         </div>
 
         <button
-          className="w-full rounded-lg bg-[#2563eb] py-[10px] text-[15px] font-bold text-white hover:bg-[#1d4ed8]"
-          onClick={() => {
+          className="w-full rounded-lg bg-[#2563eb] py-[10px] text-[15px] font-bold text-white hover:bg-[#1d4ed8] disabled:cursor-not-allowed disabled:opacity-50"
+          disabled={guardando}
+          onClick={async () => {
             if (editado !== null) {
-              onGuardar(editado, editando)
-              vaciarDatos()
+              await onGuardar(editado, editando)
             }
           }}
         >
-          {instrumento ? "Editar" : "Guardar"}
+          {guardando ? "Guardando…" : instrumento ? "Editar" : "Guardar"}
+        </button>
+        <button
+          className="w-full rounded-lg bg-[#374151] py-2 text-white hover:bg-[#4b5563] disabled:cursor-not-allowed disabled:opacity-50"
+          onClick={onCancelar}
+          disabled={guardando}
+        >
+          Cancelar
         </button>
       </div>
     </div>
   )
 }
-
-
-
 

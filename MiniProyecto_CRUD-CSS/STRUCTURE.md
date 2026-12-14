@@ -4,10 +4,10 @@
 
 - `index.html`: documento HTML que aloja el punto de montaje de React.
 - `src/main.tsx`: crea la raíz de React y monta `Controlador` dentro de `StrictMode`.
-- `src/controlador.tsx`: componente raíz y coordinador del SPA. Mantiene el estado de instrumentos, búsqueda, carga y edición; conecta el formulario, el listado y el cliente API.
+- `src/controlador.tsx`: componente raíz y coordinador del SPA. Mantiene el estado CRUD, búsqueda, carga, edición y modo de vista; compone encabezado, formulario, buscador, acciones y listado en cards o tabla.
 - `src/components/modelo.tsx`: tipo `instrumento`, con identificador y siete campos de dominio.
-- `src/components/intrumentoCampos.tsx`: formulario controlado para crear y editar instrumentos; gestiona campos y validación, muestra un título contextual y agrupa los campos con etiquetas, controles y errores de validación. Los controles booleanos y de opción tienen sus propias filas, y el botón principal ocupa todo el ancho.
-- `src/components/instrumentosForm.tsx`: cuadrícula de tarjetas en dos columnas; el fondo depende de la familia; muestra título, precio, detalles y botones de acción alineados al pie.
+- `src/components/intrumentoCampos.tsx`: formulario controlado para crear y editar instrumentos; muestra etiquetas, validación, controles estilizados, estado de guardado y cancelación. Solo aparece cuando se inicia creación o edición.
+- `src/components/instrumentosForm.tsx`: representa el listado como tarjetas de colores por familia o como tabla; conserva acciones de edición y eliminación con bloqueo durante operaciones.
 - `src/components/api.ts`: funciones para listar, guardar y eliminar instrumentos mediante `fetch`.
 - `JSON/instrumento.json`: datos iniciales para `json-server`, bajo la colección `instrumentos`.
 
@@ -28,7 +28,7 @@
 2. `Controlador` carga instrumentos mediante `api.ts` y conserva el estado compartido.
 3. `intrumentoCampos.tsx` emite los datos del formulario mediante `onGuardar`; el controlador llama a la API y actualiza la lista.
 4. `instrumentosForm.tsx` muestra los instrumentos filtrados y comunica las acciones de edición y eliminación mediante callbacks.
-5. En pantalla, un título `h1` aparece encima de la cuadrícula. `Campos` ocupa la columna izquierda de una cuadrícula de tres columnas; el buscador y las tarjetas de `Forma` ocupan las dos columnas derechas, con 24 px de separación. En pantallas estrechas las columnas se apilan.
+5. En pantalla, el título aparece sobre una cuadrícula adaptable de tres columnas. El formulario ocupa la columna izquierda y el buscador, controles de vista y listado ocupan las dos columnas derechas. Las tarjetas se organizan en dos columnas y la vista puede alternar entre tarjetas y tabla.
 6. La búsqueda se mantiene en el controlador, se persiste en `localStorage` y se aplica con `useMemo` antes de mostrar las tarjetas.
 7. `JSON/instrumento.json` proporciona los datos iniciales del servidor simulado.
 
@@ -44,6 +44,7 @@ Actualizar este documento si cambian los ficheros, responsabilidades, conexiones
 Tailwind se aplica en `src/controlador.tsx` al contenedor, título, buscador y mensajes de estado.
 
 - src/vite-env.d.ts: carga las declaraciones de tipos de Vite, incluidos los imports de CSS en TypeScript.
+
 
 
 

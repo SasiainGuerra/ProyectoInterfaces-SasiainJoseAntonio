@@ -86,3 +86,7 @@ La imagen con estos criterios fue aportada junto con el prompt 1.
 ## Prompt 16
 
 > cambiar nombre de prompts.md a usabilidad_SasiaínGuerra-JoseAntonio.md
+
+## Prompt 17
+
+> Controlador.tsx, instrumentosCampos.tsx y instrumentosForm.tsx han sido cambiados, añadir sus estilos correspondeintes.

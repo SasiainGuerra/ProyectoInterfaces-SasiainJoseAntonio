@@ -12,6 +12,7 @@ export default function Controlador() {
   const [error, setError] = useState<string | null>(null)
   const [editando, setEditando] = useState<boolean>(false)
   const [editado, setEditado] = useState<instrumento | null>(null)
+  const [modeTabla, setModeTabla] = useState<boolean>(false)
 
   function editar(instrumentoEditado: instrumento) {
     setEditando(true)
@@ -45,6 +46,15 @@ export default function Controlador() {
       setEditado(null)
     } catch (e) {
       setError(e instanceof Error ? e.message : "No se pudo guardar")
+    }
+  }
+
+  function cambiarModo(){
+    if(modeTabla){
+      setModeTabla(false)
+    }
+    else{
+      setModeTabla(true)
     }
   }
 
@@ -98,8 +108,10 @@ export default function Controlador() {
             onChange={(event) => setBusqueda(event.target.value)}
             placeholder="Buscar instrumento"
           />
+          <button onClick={() => cambiarModo()}>Visibilidad: {modeTabla?"Tabla":"Cards"}</button>
           <Forma
             instrumentos={instrumentosFiltrados}
+            modeTabla={modeTabla}
             onEditar={editar}
             onEliminar={eliminar}
           />
